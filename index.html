@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Amir Nur Rahman - Full Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* -------------------- RESET & GLOBAL -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #ffffff;
+            background-color: #0d0c1c; 
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Bagian umum */
+        section {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #8c9eff; 
+            margin-bottom: 70px;
+            text-shadow: 0 0 5px rgba(140, 158, 255, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #8c9eff;
+            color: #0d0c1c;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background: #a0aaff;
+            transform: translateY(-2px);
+        }
+
+        /* -------------------- HEADER -------------------- */
+        header {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            z-index: 1000;
+            background-color: rgba(13, 12, 28, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: #a0aaff; 
+        }
+
+        .navbar a {
+            font-size: 1em;
+            font-weight: 500;
+            margin-left: 30px;
+            opacity: 0.8;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            opacity: 1;
+            color: #8c9eff;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* --- MENU ICON ANIMATION START --- */
+        .menu-icon .fa-bars {
+            transition: transform 0.3s ease, color 0.3s;
+        }
+        
+        /* Ikon X saat aktif */
+        .menu-icon.active .fa-bars:before {
+            content: "\f00d"; /* Unicode untuk fa-times (ikon X) */
+        }
+
+        /* Putar ikon saat aktif */
+        .menu-icon.active .fa-bars {
+            transform: rotate(90deg);
+            color: #ff6b6b; /* Warna merah saat aktif, opsional */
+        }
+        /* --- MENU ICON ANIMATION END --- */
+
+
+        /* -------------------- 1. HERO SECTION (Sambutan) -------------------- */
+        .hero-section {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1e003c 0%, #0a0a1e 50%, #0a0a1e 100%);
+        }
+                
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .greeting {
+            font-size: 2em;
+            font-weight: 400;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .name {
+            font-size: 4.5em; 
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #8c9eff; 
+            text-shadow: 0 0 15px rgba(140, 158, 255, 0.6);
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            font-weight: 300;
+            opacity: 0.8; 
+            margin-bottom: 20px;
+        }
+
+        /* -------------------- 2. ABOUT ME SECTION -------------------- */
+        .about-section {
+            background-color: #12122b;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .about-text {
+            flex: 1;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* -------------------- 3. SKILLS SECTION -------------------- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skill-box {
+            background-color: #1a1a2e;
+            border: 1px solid #333355;
+            width: 230px; 
+            padding: 30px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(140, 158, 255, 0.4);
+        }
+
+        .skill-box i {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .skill-box h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: #a0aaff;
+        }
+
+        .skill-box p {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* Warna ikon khusus */
+        .html-color { color: #e34c26; }
+        .js-color { color: #f7df1e; }
+        .python-color { color: #306998; }
+        .db-color { color: #00758f; }
+
+        /* -------------------- 4. PROJECTS SECTION -------------------- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid #333355;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(70, 70, 200, 0.5);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background-color: #2b2b4d; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block; 
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: #a0aaff;
+        }
+
+        .project-info p {
+            font-size: 0.9em;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            margin-bottom: 15px;
+        }
+
+        .tech-stack span {
+            display: inline-block;
+            background-color: #333355;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .project-links a {
+            display: inline-block;
+            margin-right: 20px;
+            color: #8c9eff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .project-links a:hover {
+            color: #ffffff;
+        }
+
+        /* -------------------- 5. CONTACT SECTION -------------------- */
+        .contact-section {
+            background-color: #12122b;
+        }
+
+        .contact-subtext {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .contact-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            margin-right: 20px; 
+            margin-bottom: 10px; 
+        }
+
+        /* Gaya Khusus untuk Tombol WhatsApp */
+        .wa-btn {
+            background: #25d366; 
+            color: #ffffff;
+        }
+
+        .wa-btn:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+        }
+
+        /* Gaya untuk Puzzle Slider */
+        #puzzleVerification {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .slider-container {
+            width: 300px;
+            height: 50px;
+            background-color: #1a1a2e;
+            border: 1px solid #333355;
+            border-radius: 5px;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .puzzle-track {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+        }
+
+        .puzzle-piece {
+            width: 40px;
+            height: 40px;
+            background: #8c9eff;
+            border-radius: 3px;
+            position: absolute;
+            left: 5px;
+            cursor: grab;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #0d0c1c;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s;
+        }
+        
+        .puzzle-piece:active {
+            cursor: grabbing;
+        }
+
+        .puzzle-target {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: 2px dashed #333355;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .social-links {
+            margin-top: 50px;
+        }
+
+        .social-links a {
+            margin: 0 15px;
+            color: #8c9eff;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+        }
+
+        /* -------------------- FOOTER -------------------- */
+        footer {
+            padding: 30px 5%;
+            text-align: center;
+            background-color: #08081a;
+            font-size: 0.9em;
+            opacity: 0.6;
+        }
+
+        /* -------------------- MEDIA QUERIES (Responsif Mobile) -------------------- */
+        @media (max-width: 768px) {
+            
+            .name {
+                font-size: 3em;
+            }
+            
+            h2 {
+                margin-bottom: 50px;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(13, 12, 28, 0.98);
+                flex-direction: column;
+                display: none;
+                padding: 10px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            }
+            
+            .navbar.active {
+                display: flex;
+            }
+
+            .navbar a {
+                margin: 10px 0;
+                padding: 10px 20px;
+                text-align: left;
+                width: 100%;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+            
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text {
+                font-size: 1em;
+            }
+
+            .skill-box {
+                width: 45%;
+                padding: 20px 15px;
+            }
+
+            .skill-box h3 {
+                font-size: 1.2em;
+            }
+
+            .skill-box i {
+                font-size: 3em;
+            }
+
+            .contact-btn {
+                display: block;
+                width: 80%;
+                max-width: 300px;
+                margin: 10px auto;
+            }
+
+            .slider-container {
+                width: 90%;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Muhammad Amir</div>
+        <nav class="navbar" id="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="menu-icon" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="hero-section" id="home">
+        <div class="hero-content">
+            <p class="greeting">Halo, Selamat Datang di Dunia Kode Saya</p>
+            <h1 class="name">Muhammad Amir Nur Rahman</h1>
+            <p class="tagline">
+                Full-Stack Developer | Python Enthusiast | Solving problems with code.
+            </p>
+            <a href="#projects" class="cta-button">Lihat Karya Saya <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </main>
+    
+    <section class="about-section" id="about">
+        <h2>About Me</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>
+                    Saya adalah seorang pengembang web yang berdedikasi dengan fokus pada pengembangan solusi digital yang **efisien** dan **berorientasi pengguna**. Saya memiliki latar belakang kuat di bidang <strong>HTML, CSS, dan JavaScript</strong>, serta mahir dalam framework seperti **React/Vue** (atau ganti dengan framework pilihan Anda).
+                </p>
+                <p>
+                    Keterampilan saya tidak hanya terbatas pada *front-end* yang menarik, tetapi juga pada *back-end* yang kuat menggunakan **Python (atau PHP/Node.js)** dan manajemen basis data. Saya bersemangat dalam mempelajari teknologi baru dan selalu mencari tantangan untuk meningkatkan kualitas kode.
+                </p>
+                <p>
+                    Mari kita wujudkan ide Anda menjadi produk digital yang luar biasa. Silakan lihat proyek-proyek saya di bawah ini!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+        <h2>My Core Skills</h2>
+        <div class="skills-container">
+            
+            <div class="skill-box">
+                <i class="fab fa-html5 fa-3x html-color"></i>
+                <h3>HTML & CSS</h3>
+                <p>Struktur dan styling web modern, termasuk CSS Grid/Flexbox dan desain responsif.</p>
+            </div>
+            
+            <div class="skill-box">
+                <i class="fab fa-js fa-3x js-color"></i>
+                <h3>JavaScript</h3>
+                <p>Pengembangan interaktivitas web yang kompleks dan penggunaan ES6+.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fab fa-python fa-3x python-color"></i>
+                <h3>Python</h3>
+                <p>Pengembangan server-side menggunakan framework seperti Django atau Flask.</p>
+            </div>
+
+             <div class="skill-box">
+                <i class="fas fa-database fa-3x db-color"></i>
+                <h3>Database</h3>
+                <p>Mahir dalam MySQL, PostgreSQL, dan NoSQL (MongoDB).</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://via.placeholder.com/400x220/8c9eff/0d0c1c?text=E-Commerce+Project" alt="E-Commerce Project Mockup">
+                </div>
+                <div class="project-info">
+                    <h3>Project A: Dynamic E-Commerce</h3>
+                    <p>Sistem E-Commerce lengkap dengan fitur keranjang belanja, autentikasi pengguna, dan integrasi pembayaran.</p>
+                    <div class="tech-stack"><span>React</span> <span>Node.js</span> <span>MongoDB</span></div>
+                    <div class="project-links">
+                        <a href="#" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://via.placeholder.com/400x220/a0aaff/0d0c1c?text=CMS+Blog+App" alt="Blog CMS Application Mockup">
+                </div>
+                <div class="project-info">
+                    <h3>Project B: Custom CMS Blog</h3>
+                    <p>Sistem manajemen konten (CMS) blog yang dikembangkan dari nol menggunakan PHP/Laravel.</p>
+                    <div class="tech-stack"><span>PHP</span> <span>Laravel</span> <span>MySQL</span></div>
+                    <div class="project-links">
+                        <a href="#" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://via.placeholder.com/400x220/8c9eff/0d0c1c?text=Landing+Page" alt="Landing Page Design Mockup">
+                </div>
+                <div class="project-info">
+                    <h3>Project C: Company Landing Page</h3>
+                    <p>Landing page yang berfokus pada kecepatan dan desain minimalis. Responsif penuh untuk semua perangkat.</p>
+                    <div class="tech-stack"><span>HTML5</span> <span>CSS3</span> <span>JavaScript</span></div>
+                    <div class="project-links">
+                        <a href="#" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section class="contact-section" id="contact">
+        <h2>Get In Touch</h2>
+        <p class="contact-subtext">Untuk melihat kontak, silakan geser puzzle di bawah ini untuk membuktikan Anda bukan robot!</p>
+        
+        <div id="puzzleVerification">
+            <div class="slider-container" id="sliderContainer">
+                <div class="puzzle-track">
+                    <div class="puzzle-piece" id="puzzlePiece"><i class="fas fa-arrow-right"></i></div>
+                    <div class="puzzle-target" id="puzzleTarget"></div>
+                </div>
+            </div>
+            <p id="puzzleError" style="color: #ff6b6b; margin-top: 15px; font-weight: 600; display: none;">Gagal! Geser potongan puzzle ke tempatnya.</p>
+        </div>
+        
+        <div id="contactButtons" style="display: none;">
+            <a href="https://wa.me/6282177905544" target="_blank" class="cta-button contact-btn wa-btn">
+                WhatsApp Saya <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:emailanda@example.com" class="cta-button contact-btn">Send Me an Email <i class="fas fa-envelope"></i></a>
+        </div>
+        
+        <div class="soc
